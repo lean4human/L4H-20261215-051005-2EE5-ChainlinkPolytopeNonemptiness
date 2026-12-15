@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "问题允许达到判据边界的低维非空情形。例如 a=(1,2,3)、ℓ=2 时整圈界取等，三条链约束都必取等，可行向量构成线段。",
+      "clause": "original-question",
+      "conclusion": "README 第 5 行保留求判据的开放式问句。第 7–14 行标明已知答案及其形式核验用途。管理端中英文均采取这一表述。",
+      "definitions": "原问所指是定义 3.1 的整个链环多面体。非空意味着至少有一个满足全部坐标约束的实向量。",
+      "dependencies": "原问与整圈必要条件来自第 16 页，其所指的可行域由第 6 页定义 3.1 给出。",
+      "hypotheses": "原问紧跟引理 6.1 的证明。该引理的链参数小于最小部件是满维的充分条件。冻结题面在定义 3.1 的参数范围内询问何时非空。",
+      "nonvacuity": "以三部件均为一为例，链参数为一时零向量可行，链参数为二时整圈必要条件失败。",
+      "quantifiers": "原问针对每个合格的有序分拆和链参数求出准确的非空条件。冻结命题量化这些输入，验证已给出的条件。",
+      "scope_and_credit": "三位论文作者提出原问，并指出算术平均值上界。管理端以 open-as-of 标记固定论文版本的历史状态。https://arxiv.org/pdf/2211.08382v1#page=16 https://arxiv.org/pdf/2211.08382v1#page=6",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "s=0 由 NeZero 排除。零部件使正性前件不成立。ℓ=0 和非整数 ℓ 均可取。若把引理语境扩到 ℓ<0，正部件时零向量可行且两个界皆自动成立。",
+      "clause": "input-domain",
+      "conclusion": "原文的正部件与 Lean 正自然数部件逐项对应，参数在该约定下逐个进入同一非空问题。",
+      "definitions": "NeZero s 与自然数长度一起表达 s≥1。Fin s 枚举 0 到 s−1，与原文的一到 s 通过平移一一对应。自然数部件在各个实不等式中取标准嵌入。",
+      "dependencies": "自然数序、实数序和自然数到实数的保序嵌入给出相同的定义域。Fin 上的运算表达模 s。",
+      "hypotheses": "每项 aᵢ>0，ℓ≥0。导言以非负整数介绍链参数，定义 3.1 写出非负条件，引理 6.1 明确取 ℓ∈ℝ。冻结域采用定义的非负范围并遵循后一处实数语境。",
+      "nonvacuity": "s=1、a₀=1、ℓ=1/2 是有效输入，零向量满足约束。该例检验冻结题面的非整数参数约定。",
+      "quantifiers": "对每个正整数长度、每个以该长度索引的正整数向量和每个非负实数链参数量化。整数总和由部件决定。",
+      "scope_and_credit": "论文定义 3.1 的正整数有序分拆是冻结范围。完整判据上游定理还支持任意实容量和实链参数。https://arxiv.org/pdf/2211.08382v1#page=6 https://arxiv.org/pdf/2211.08382v1#page=16 https://github.com/the-omega-institute/trureturing/blob/fc12bd3c63b537287dc2340fd9ef7c8da25dc98f/D5/S3/Geometry/Convex/ChainlinkCriterion.lean#L159-L176",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "坐标可以取零或其部件上界。ℓ=0 时链约束由上下界蕴含，整个多面体是各坐标区间的直积。",
+      "clause": "coordinate-bounds",
+      "conclusion": "命题左侧要求同一个见证满足全部分量条件。按零基编号将其读回，得到定义 3.1 的实向量及原式。",
+      "definitions": "实向量用 Fin s → ℝ 表示。上下界分别为零和该坐标的同指标部件。",
+      "dependencies": "冻结目标第 8–10 行将两个非严格坐标不等式合取，和第 6 页的两端界相同。",
+      "hypotheses": "分量属于实数域，部件先取自然数再嵌入实数，两个端点均包含在允许的闭区间。",
+      "nonvacuity": "s=1、a₀=1、ℓ=1 时，从零到一的每个实坐标都满足条件，链不等式在整圈界取等时为等式。",
+      "quantifiers": "固定输入后，存在一个实向量。对该向量的每个坐标同时检查上下界和链约束。",
+      "scope_and_credit": "坐标界来自论文定义 3.1 中的整多面体。固定和截面在该定义中另行给出。https://arxiv.org/pdf/2211.08382v1#page=6",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最后坐标的后继是首坐标。s=1 时得到 0≤a₀−ℓ。链式可取等号。",
+      "clause": "cyclic-link",
+      "conclusion": "从纸面向量到 Lean 函数和反向重编号时，当前点、后继点及所用部件都一一对应。",
+      "definitions": "Fin.ofNat s 1 与 Fin s 加法选取循环后继。差采用当前坐标减后继坐标，右侧使用当前部件减链参数。",
+      "dependencies": "模 s 的加法保持原文最后一条回绕链。整圈求和时后继置换使左侧望远镜消去。",
+      "hypotheses": "链约束与坐标上下界同时成立。长度为一时后继就是当前位置。",
+      "nonvacuity": "s=3、a=(1,1,7)、ℓ=3 时，第一条链约束要求 x₁≥x₀+2≥2，与上界 x₁≤1 冲突。",
+      "quantifiers": "在给定的实向量上，对每个 i 都约束当前位置到循环后继的有向相邻差。",
+      "scope_and_credit": "循环相邻差来自论文定义 3.1，upstream.lean 第 39–41 行以相同方向定义其多面体。https://arxiv.org/pdf/2211.08382v1#page=6 https://github.com/the-omega-institute/trureturing/blob/fc12bd3c63b537287dc2340fd9ef7c8da25dc98f/D5/S3/Geometry/Convex/ChainlinkCriterion.lean#L159-L176",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "整圈等号有效。s=1 的整圈界化为 ℓ≤a₀，乘数和总和都保留该唯一坐标。",
+      "clause": "full-cycle-bound",
+      "conclusion": "循环后继是置换，故各坐标差之和为零，推出整圈界。构造可行点时，步数达到 s 的路径值也因此至多为零。",
+      "definitions": "整圈界是长度实数化后乘链参数不超过部件总和。由于 s>0，除以 s 得到论文的算术平均值上界。",
+      "dependencies": "使用 Fin 索引的有限求和、实数乘法和循环重排。上游第 92–101 行证明必要性，第 150–156 行用它封闭整圈。",
+      "hypotheses": "必要性由任何可行向量的全部链不等式相加得到。充分方向同时使用全部区段界。",
+      "nonvacuity": "s=2、a=(1,1)、ℓ=3/2 时，所有区段界成立，整圈界 3≤2 失败。",
+      "quantifiers": "对每组给定输入有一个整圈界。求和包括全部 s 个部件，每个部件恰计一次。",
+      "scope_and_credit": "第 16 页把平均值界作为必要条件。Trureturing 把整圈界与全部区段界合并证明等价。https://arxiv.org/pdf/2211.08382v1#page=16 https://github.com/the-omega-institute/trureturing/blob/fc12bd3c63b537287dc2340fd9ef7c8da25dc98f/D5/S3/Geometry/Convex/ChainlinkCriterion.lean#L159-L176",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=0 的单点段给 0≤aᵢ。k=s−1 包含恰好 s 个不同部件。s=1 只有 k=0 的区段；含回绕端点的区段同样纳入。",
+      "clause": "consecutive-block-bounds",
+      "conclusion": "对可行 x，得到 kℓ≤∑_{r=1}^k a_{i−r}+xᵢ−x_{i−k}≤∑_{r=0}^k a_{i−r}。反向用这组界逐项控制候选坐标的上界。",
+      "definitions": "区段沿正向链接从 i−k 到 i，求和按从终点回溯的顺序取 k+1 个部件。其间恰有 k 条链接，下标均按模 s 运算。",
+      "dependencies": "有限求和范围上界为 k+1 且不包含该上界。Fin.ofNat 与减法实现回溯，实数强制转换保持容量。",
+      "hypotheses": "每段约束同时成立。必要方向沿段累加链不等式，并使用起点坐标非负和终点坐标不超过容量。",
+      "nonvacuity": "a=(1,1,7)、ℓ=3 时整圈界取等。i=1、k=1 的区段要求 3≤a₁+a₀=2，显示区段约束能检出整圈界漏过的障碍。",
+      "quantifiers": "对每个循环终点 i 和每个自然数 k<s 要求该界。自然数给出 k 的零下界，range (k+1) 给出求和项 r=0 至 k。",
+      "scope_and_credit": "完整区段族来自 Trureturing 的 nonempty_iff，给定文件第 162–176 行与管理端 prior-solution 引用一致。https://github.com/the-omega-institute/trureturing/blob/fc12bd3c63b537287dc2340fd9ef7c8da25dc98f/D5/S3/Geometry/Convex/ChainlinkCriterion.lean#L159-L176",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "s=1 时有限最大值只有 p₀=0，后继递推直接进入整圈分支。ℓ=0 时所有正长度路径值非正，零向量可行。两类界均允许等号。",
+      "clause": "equivalence",
+      "conclusion": "必要方向由循环求和与区段求和给出。充分方向有 p₀(i)=0，故 mᵢ≥0。区段界给 pₖ(i)≤aᵢ，故 mᵢ≤aᵢ。递推 pₖ₊₁(i+1)=pₖ(i)+ℓ−aᵢ。若 k+1<s，左侧至多 mᵢ₊₁。若 k+1=s，左侧由整圈界至多为零，也至多 mᵢ₊₁。对取得 mᵢ 的 k 使用该不等式，得到 mᵢ−mᵢ₊₁≤aᵢ−ℓ。因此 m 是可行见证。",
+      "definitions": "令 pₖ(i)=kℓ−∑_{r=1}^k a_{i−r}。令 mᵢ 为 0≤k<s 时这些值的最大值，上游用有限集合的最大值定义 leastPoint。",
+      "dependencies": "冻结命题用 ↔ 和 ∧ 表达双向对应。上游第 129–176 行分别构造见证和证明必要性。原文范围经部件逐项嵌入即可实例化定理。",
+      "hypotheses": "必要方向假定存在可行向量。充分方向假定整圈界和每个区段界都成立。",
+      "nonvacuity": "a=(1,2,3)、ℓ=2 时整圈界取等，区段界同时成立。构造得 m=(0,1,1)，逐点链差为 −1、0、1，恰等于各部件减链参数。",
+      "quantifiers": "每组输入都有同一个等价式。存在向量及其逐点条件在左侧，整圈界和所有区段界的合取在右侧。",
+      "scope_and_credit": "论文提出整多面体非空的原问。完整等价式归于 Trureturing 的定理，冻结命题核验该答案在原问域的特化。https://arxiv.org/pdf/2211.08382v1#page=16 https://github.com/the-omega-institute/trureturing/blob/fc12bd3c63b537287dc2340fd9ef7c8da25dc98f/D5/S3/Geometry/Convex/ChainlinkCriterion.lean#L159-L176",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "本次归功限于固定论文和已知定理，发表优先权与其他论文版本无独立核定。",
+      "clause": "prior-solution-attribution",
+      "conclusion": "管理登记把原问及历史状态归给论文作者，将完整判据登记为 prior-solution。README 提问之后明确指名答案及冻结 Lean 的核验用途。",
+      "definitions": "上游的 polytope 以实数值函数及原论文的三项逐点约束定义。集合非空展开为存在属于该集合的函数。",
+      "dependencies": "管理端引用提交、证明文件的版本标记和本地上游定理位置相互对应。静态核对覆盖定理语句及数学论证。",
+      "hypotheses": "固定答案引用与 Solution.lean 的 trureturing-ref 指向同一提交。随附上游文件的命名空间、定义与定理行号对应该引用。",
+      "nonvacuity": "管理端用两个不同来源定位分别记录论文的平均值必要界和上游的整圈加区段等价式。",
+      "quantifiers": "上游对每个非零自然数长度及任意实容量向量、实链参数给出等价。冻结目标取其中的正自然数部件和非负链参数。",
+      "scope_and_credit": "论文 arXiv v1 第 16 页记录提出问题的历史语境。Trureturing 的固定引用覆盖第 162–176 行的完整判据。https://arxiv.org/pdf/2211.08382v1#page=16 https://github.com/the-omega-institute/trureturing/blob/fc12bd3c63b537287dc2340fd9ef7c8da25dc98f/D5/S3/Geometry/Convex/ChainlinkCriterion.lean#L159-L176",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b71374c64e787f32bc7eb57f5f6ab4d1a786f14aca956861370fd0ff69a2ccf1",
+  "repository": "lean4human/L4H-20261215-051005-2EE5-ChainlinkPolytopeNonemptiness",
+  "reviewer_operation": "site-review-FGTaZ1sP5ik_LOoZHSCP8iQv8oeoJ-N7XVIAKP08DsU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定 PDF 首页为《Chainlink Polytopes and Ehrhart-Equivalence》，署名 Ezgi Kantarcı Oğuz、Cem Yalım Özel、Mohan Ravichandran，版次 arXiv:2211.08382v1，日期 2022 年 11 月 15 日。印刷及 PDF 页码一致。第 6 页定义 3.1 给整个多面体和另行定义的截面。第 16 页引理 6.1 后的完整提问句在固定 PDF 的文字层与 paper.txt 中归一换行后逐词一致，也出现在 README。原问后仅给平均值必要界。PDF SHA-256 为 aa499602c535ee96cd11f1a9d3f67b727b269b920ee499b780737bfdcf14d205，文本 SHA-256 为 675954370747aabb41e9dbf5b91c53b0eaa53e789e6588dc45a5de5a0f34cf4c。https://arxiv.org/pdf/2211.08382v1#page=1 https://arxiv.org/pdf/2211.08382v1#page=6 https://arxiv.org/pdf/2211.08382v1#page=16\n\n管理端永久题号 L4H-20261215-051005-2EE5-ChainlinkPolytopeNonemptiness，内部编号 6b20cbad2b3d673d08892ee5。review-context.json 的修订为 1，来源提交 1a9b2f5673dcc3efcdeb720d11f6ac9e08bd97be，审核状态 awaiting_review。管理记录 revision 与 publishedRevision 均为同一修订，建仓阶段为 provisioning，步骤为 awaiting_target。README 的标题、题面、来源、假设与管理主字段、英文翻译和预览逐字相同。管理 leanStatement 的 UTF-8 字节与 Target.lean 完全一致，SHA-256 为 1a64a43b75692a925a2cf72ad02e85acc7e10bf4a570873adda4f77226a74723，也与上一轮目标散列相同。README SHA-256 为 5a58b6300ff8c8df45c301ef3c764f17b848625281bb64aff1ca41ae73b1d8d5，审核坐标 SHA-256 为 a4574d73b61058b22229f773fcd50c017e5655d9458f159ec56d1210e234336f，管理快照 SHA-256 为 eee8d513578704c4fd5610992826d1bc58cea65150866ab30164e655359cf757。https://github.com/lean4human/L4H-20261215-051005-2EE5-ChainlinkPolytopeNonemptiness/blob/1a9b2f5673dcc3efcdeb720d11f6ac9e08bd97be/README.md https://github.com/lean4human/L4H-20261215-051005-2EE5-ChainlinkPolytopeNonemptiness/blob/1a9b2f5673dcc3efcdeb720d11f6ac9e08bd97be/lean/targets/proposition/Target.lean\n\n本版修订解决上一轮的实质问题。README 第 5 行与管理双语先要求确定何时非空，再于下一段把完整公式明确归给固定 Trureturing 定理，第 14 行及管理双语明示闭合 Lean 命题用于核验该等价。管理登记采用 open-question，论文原问的 open-as-of 带日期 2022-11-15，完整判据另带 prior-solution，定义作为普通来源。历史状态限于已固定的论文版本。版本与内容核对确认了已知解答的归功和本地定理位置。https://arxiv.org/pdf/2211.08382v1#page=16 https://github.com/the-omega-institute/trureturing/blob/fc12bd3c63b537287dc2340fd9ef7c8da25dc98f/D5/S3/Geometry/Convex/ChainlinkCriterion.lean#L159-L176\n\n第 6 页约束按模 s 平移到零基下标后完全保留，正整数容量、实坐标、链差方向、零和容量两端及全部循环后继逐项对应。必要方向对整圈和一段内的链接分别求和。充分方向用到达各点的至多 s−1 条链接的路径值最大值构造见证，整圈界处理多走一步恰达 s 的情况。区段界含 k=0 与 k=s−1，且用 k 条链接对应 k+1 个部件。对 s=1、链参数零、两类界取等以及只有整圈界成立的输入均有具体核对。\n\n随附 Solution.lean 与管理先验解答链接均固定到 fc12bd3c63b537287dc2340fd9ef7c8da25dc98f。随附 upstream.lean 的定义位于第 39–41 行，定理与两向证明位于第 162–176 行。Solution.lean 的 SHA-256 为 7a714407f7dbfc6f522dc63ef1033c83e3e0dae443f27823b4ac9e2cc7f42cb4，upstream.lean 的 SHA-256 为 8971b416599782d8cc7004645e9e40a2482b2e949ab3b56c2e7079baac878382。固定提交关系按提供的引用与版本标记核对，远端对象未独立取证。证明候选决定另记录于审核结果。https://github.com/the-omega-institute/trureturing/blob/fc12bd3c63b537287dc2340fd9ef7c8da25dc98f/D5/S3/Geometry/Convex/ChainlinkCriterion.lean#L159-L176\n\n导入接口按指定已受理样例核对修订、来源提交、目标摘要、提案、审计和参与者披露结构。两种语言的阅读材料各含三项自然语言。逐字锚点均取自当前冻结材料，原问同时核对了固定 PDF 和文本。查重范围沿用上一轮结果所载的导入队列及公开快照，该轮未找到既有同题。此次对照的是同一目标散列及现有永久题号。审查依据为指定的静态材料，服务端受理和证明执行均不在本次核验范围内。",
+  "source_digest": "5a58b6300ff8c8df45c301ef3c764f17b848625281bb64aff1ca41ae73b1d8d5",
+  "target_id": "proposition"
+}

@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Determining exactly when these polytopes are non-empty is a tricky problem and does not seem to have a nice solution.",
+      "id": "original-question",
+      "lean_fragment": "def wishpool_target_prop : Prop :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $s\\ge 1$ be an integer, let $a=(a_0,\\ldots,a_{s-1})$ be a composition with positive integer parts, and let $\\ell\\ge 0$ be real.",
+      "id": "input-domain",
+      "lean_fragment": "∀ (s : ℕ) [NeZero s] (a : Fin s → ℕ) (ℓ : ℝ),\n    (∀ i : Fin s, 0 < a i) → 0 ≤ ℓ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "0\\le x_i\\le a_i",
+      "id": "coordinate-bounds",
+      "lean_fragment": "0 ≤ x i ∧ x i ≤ (a i : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "x_i-x_{i+1}\\le a_i-\\ell",
+      "id": "cyclic-link",
+      "lean_fragment": "x i - x (i + Fin.ofNat s 1) ≤ (a i : ℝ) - ℓ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "s\\ell \\le \\sum_{i=0}^{s-1} a_i",
+      "id": "full-cycle-bound",
+      "lean_fragment": "(s : ℝ) * ℓ ≤ (∑ i : Fin s, (a i : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "k\\ell \\le \\sum_{r=0}^{k} a_{i-r}\n\\quad\\text{for every } i\\in\\mathbb Z/s\\mathbb Z \\text{ and integer } 0\\le k<s.",
+      "id": "consecutive-block-bounds",
+      "lean_fragment": "∀ (i : Fin s) (k : ℕ), k < s →\n        (k : ℝ) * ℓ ≤ (∑ r ∈ Finset.range (k + 1), (a (i - Fin.ofNat s r) : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The full polytope is nonempty if and only if both of the following bounds hold.",
+      "id": "equivalence",
+      "lean_fragment": "x i - x (i + Fin.ofNat s 1) ≤ (a i : ℝ) - ℓ) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The pinned Trureturing theorem `ChainlinkCriterion.nonempty_iff` supplies the complete answer.",
+      "id": "prior-solution-attribution",
+      "lean_fragment": "def wishpool_target_prop : Prop :=",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1a9b2f5673dcc3efcdeb720d11f6ac9e08bd97be",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition states that criterion for positive integer parts and a nonnegative real link parameter. It expresses both the necessity of the bounds and the existence of a feasible point whenever they hold.",
+      "credit": "Ezgi Kantarcı Oğuz, Cem Yalım Özel, and Mohan Ravichandran posed the question in their November 2022 preprint. Trureturing supplied the complete criterion using the whole cycle and every consecutive block.",
+      "motivation": "The paper asks when a chainlink polytope contains a point. The authors observe that the link parameter cannot exceed the average of the parts.",
+      "statement": "Immediately after Lemma 6.1, Ezgi Kantarcı Oğuz, Cem Yalım Özel, and Mohan Ravichandran write, “Determining exactly when these polytopes are non-empty is a tricky problem and does not seem to have a nice solution.” Determine exactly when the full chainlink polytope $\\mathrm{CL}(a,\\ell)$ of Definition 3.1 is nonempty. The authors observe that the link parameter must be at most the arithmetic mean of the parts.\n\nThe pinned Trureturing theorem `ChainlinkCriterion.nonempty_iff` supplies the complete answer. The full polytope is nonempty if and only if both of the following bounds hold.\n$$\ns\\ell \\le \\sum_{i=0}^{s-1} a_i,\n\\qquad\nk\\ell \\le \\sum_{r=0}^{k} a_{i-r}\n\\quad\\text{for every } i\\in\\mathbb Z/s\\mathbb Z \\text{ and integer } 0\\le k<s.\n$$\nThe first bound is for the entire cycle. The second uses the block of $k+1$ consecutive parts ending at $i$. The frozen Lean target states this equivalence for verification by Lean4Human.",
+      "title": "When is a chainlink polytope nonempty?"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题将判据表述在正整数部件和非负实链参数的范围内，说明这些界是必要的，也说明它们同时成立时可构造可行点。",
+      "credit": "Ezgi Kantarcı Oğuz、Cem Yalım Özel 和 Mohan Ravichandran 在二〇二二年十一月的预印本提出原问。完整判据由 Trureturing 给出，涉及整圈以及每个连续区段。",
+      "motivation": "论文询问整个链环多面体何时包含可行点。作者观察到，链参数至多是各部件的算术平均值。",
+      "statement": "Ezgi Kantarcı Oğuz、Cem Yalım Özel 与 Mohan Ravichandran 在引理 6.1 后写道，“要准确判定这些多面体何时非空颇为棘手，似乎没有简洁的解答。”确定定义 3.1 中的整个链环多面体 $\\mathrm{CL}(a,\\ell)$ 何时非空。作者给出链参数不超过各部件平均值这一必要条件。\n\n固定版本的 Trureturing 定理 `ChainlinkCriterion.nonempty_iff` 给出完整答案。整个多面体非空当且仅当以下两个界同时成立。\n$$\ns\\ell \\le \\sum_{i=0}^{s-1} a_i,\n\\qquad\nk\\ell \\le \\sum_{r=0}^{k} a_{i-r}\n\\quad (i\\in\\mathbb Z/s\\mathbb Z,\\ k\\in\\mathbb Z,\\ 0\\le k<s).\n$$\n第一个不等式对应整圈。第二个不等式对每个 $i$ 及上述范围内的每个 $k$ 都必须成立，右侧是以 $i$ 为终点的连续 $k+1$ 个部件之和。冻结的 Lean 目标陈述这一等价关系，供 Lean4Human 形式核验。",
+      "title": "链环多面体何时非空？"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-051005-2EE5-ChainlinkPolytopeNonemptiness",
+  "review_scope": {
+    "boundary_cases": "s=1 时单点和自环均保留，条件变为 0≤a₀ 与 ℓ≤a₀。k=0 包含终点容量，k=s−1 覆盖整圈各部件一次。ℓ=0 允许零向量，任一约束可取等号。",
+    "correspondence": {
+      "conclusion": "左侧存在同一个实向量满足全部循环约束，右侧同时要求整圈界以及每个终点与每个允许链接数的连续区段界。两个方向均涵盖等号情形。",
+      "correspondence": "冻结 README 的提问、来源、定义和答案与管理英文主字段、英文翻译和预览逐字相同。管理中文保留同一提问、域、约束方向、判据及归功。Target.lean 中所有参数、坐标和求和指标已绑定，精确陈述该已知答案的特化。",
+      "definitions": "定义 3.1 在实向量上同时给出零下界、逐坐标容量上界以及从当前位置到其循环后继的差约束。截面另有坐标总和等式。https://arxiv.org/pdf/2211.08382v1#page=6",
+      "hypotheses": "长度为正整数，容量来自正整数有序分拆，链参数取非负实数。论文导言的整数表述与引理 6.1 的实数写法均保留在冻结假设说明中。该引理的满维充分条件及后续截面结论的假设没有进入冻结命题的前件。",
+      "reviewer": "site-review-FGTaZ1sP5ik_LOoZHSCP8iQv8oeoJ-N7XVIAKP08DsU",
+      "scope": "登记对象是论文原问的整多面体非空判据。坐标总和截面、格点计数、满维和最小点性质各有独立的数学结论。Trureturing 的较广实容量定理提供本题答案。https://arxiv.org/pdf/2211.08382v1#page=6 https://github.com/the-omega-institute/trureturing/blob/fc12bd3c63b537287dc2340fd9ef7c8da25dc98f/D5/S3/Geometry/Convex/ChainlinkCriterion.lean#L159-L176",
+      "source_statement": "固定论文第 16 页引理 6.1 的证明之后写道 “Determining exactly when these polytopes are non-empty is a tricky problem and does not seem to have a nice solution.” 作者接着给出链参数不超过部件算术平均值作为必要条件。https://arxiv.org/pdf/2211.08382v1#page=16"
+    },
+    "dependencies": "目标仅导入 Mathlib。Fin 的加减实现模 s 下标，Finset.range 的有限求和实现区段长度，Set.Nonempty 展开为存在实向量。Trureturing 在已知解答和证明候选中作为固定引用。",
+    "domains": "s≥1 用自然数与 NeZero 表示。a 是正自然数部件的长度 s 循环向量，部件在式中嵌入实数。ℓ 和可行坐标为实数，ℓ≥0。区段链接数 k 为满足 k<s 的自然数。",
+    "nonvacuity": "a=(1,2,3)、ℓ=2 时可行向量 (0,1,1) 使全部链式取等。a=(1,1,7)、ℓ=3 时整圈界成立，但两个容量为一的连续部件使区段界失败。",
+    "preparer": "site-publication-1a9b2f5673dcc3efcdeb720d11f6ac9e08bd97be",
+    "reviewer": "site-review-FGTaZ1sP5ik_LOoZHSCP8iQv8oeoJ-N7XVIAKP08DsU",
+    "source_sha256": "5a58b6300ff8c8df45c301ef3c764f17b848625281bb64aff1ca41ae73b1d8d5",
+    "target_digest": "1a64a43b75692a925a2cf72ad02e85acc7e10bf4a570873adda4f77226a74723"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ezgi Kantarcı Oğuz",
+      "Cem Yalım Özel",
+      "Mohan Ravichandran"
+    ],
+    "locator": "arXiv version 1, page 16, the question immediately after Lemma 6.1. The full polytope is defined on page 6 in Definition 3.1.",
+    "path": "README.md",
+    "prior_credit": "The authors ask for an exact condition and give the full-cycle bound as necessary. Trureturing proves the equivalence with the full-cycle and consecutive-block bounds for real capacities and a real link parameter. The frozen Lean proposition specializes that answer to positive integer parts and a nonnegative real link parameter.",
+    "revision": "1a9b2f5673dcc3efcdeb720d11f6ac9e08bd97be",
+    "sha256": "5a58b6300ff8c8df45c301ef3c764f17b848625281bb64aff1ca41ae73b1d8d5"
+  },
+  "source_digest": "5a58b6300ff8c8df45c301ef3c764f17b848625281bb64aff1ca41ae73b1d8d5",
+  "sources": {
+    "README.md": {
+      "sha256": "5a58b6300ff8c8df45c301ef3c764f17b848625281bb64aff1ca41ae73b1d8d5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∀ (s : ℕ) [NeZero s] (a : Fin s → ℕ) (ℓ : ℝ),\n    (∀ i : Fin s, 0 < a i) → 0 ≤ ℓ →\n    ((∃ x : Fin s → ℝ, ∀ i : Fin s,\n      0 ≤ x i ∧ x i ≤ (a i : ℝ) ∧\n        x i - x (i + Fin.ofNat s 1) ≤ (a i : ℝ) - ℓ) ↔\n      (s : ℝ) * ℓ ≤ (∑ i : Fin s, (a i : ℝ)) ∧\n      ∀ (i : Fin s) (k : ℕ), k < s →\n        (k : ℝ) * ℓ ≤ (∑ r ∈ Finset.range (k + 1), (a (i - Fin.ofNat s r) : ℝ)))\n",
+    "state": "preparing",
+    "target_digest": "1a64a43b75692a925a2cf72ad02e85acc7e10bf4a570873adda4f77226a74723"
+  },
+  "target_id": "proposition"
+}
