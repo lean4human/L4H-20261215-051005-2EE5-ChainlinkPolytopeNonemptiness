@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-051005-2EE5-ChainlinkPolytopeNonemptiness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "1a64a43b75692a925a2cf72ad02e85acc7e10bf4a570873adda4f77226a74723",
+      "source": {
+        "revision": "1a9b2f5673dcc3efcdeb720d11f6ac9e08bd97be",
+        "path": "README.md",
+        "sha256": "5a58b6300ff8c8df45c301ef3c764f17b848625281bb64aff1ca41ae73b1d8d5",
+        "authors": [
+          "Ezgi Kantarcı Oğuz",
+          "Cem Yalım Özel",
+          "Mohan Ravichandran"
+        ],
+        "locator": "arXiv version 1, page 16, the question immediately after Lemma 6.1. The full polytope is defined on page 6 in Definition 3.1.",
+        "prior_credit": "The authors ask for an exact condition and give the full-cycle bound as necessary. Trureturing proves the equivalence with the full-cycle and consecutive-block bounds for real capacities and a real link parameter. The frozen Lean proposition specializes that answer to positive integer parts and a nonnegative real link parameter."
+      },
+      "reading": {
+        "en": {
+          "statement": "Immediately after Lemma 6.1, Ezgi Kantarcı Oğuz, Cem Yalım Özel, and Mohan Ravichandran write, “Determining exactly when these polytopes are non-empty is a tricky problem and does not seem to have a nice solution.” Determine exactly when the full chainlink polytope $\\mathrm{CL}(a,\\ell)$ of Definition 3.1 is nonempty. The authors observe that the link parameter must be at most the arithmetic mean of the parts.\n\nThe pinned Trureturing theorem `ChainlinkCriterion.nonempty_iff` supplies the complete answer. The full polytope is nonempty if and only if both of the following bounds hold.\n$$\ns\\ell \\le \\sum_{i=0}^{s-1} a_i,\n\\qquad\nk\\ell \\le \\sum_{r=0}^{k} a_{i-r}\n\\quad\\text{for every } i\\in\\mathbb Z/s\\mathbb Z \\text{ and integer } 0\\le k<s.\n$$\nThe first bound is for the entire cycle. The second uses the block of $k+1$ consecutive parts ending at $i$. The frozen Lean target states this equivalence for verification by Lean4Human.",
+          "title": "When is a chainlink polytope nonempty?",
+          "value": "The criterion tests feasibility using finite sums of the input capacities. The block inequalities detect local obstructions that the sum over the entire cycle can miss."
+        },
+        "zh": {
+          "statement": "Ezgi Kantarcı Oğuz、Cem Yalım Özel 与 Mohan Ravichandran 在引理 6.1 后写道，“要准确判定这些多面体何时非空颇为棘手，似乎没有简洁的解答。”确定定义 3.1 中的整个链环多面体 $\\mathrm{CL}(a,\\ell)$ 何时非空。作者给出链参数不超过各部件平均值这一必要条件。\n\n固定版本的 Trureturing 定理 `ChainlinkCriterion.nonempty_iff` 给出完整答案。整个多面体非空当且仅当以下两个界同时成立。\n$$\ns\\ell \\le \\sum_{i=0}^{s-1} a_i,\n\\qquad\nk\\ell \\le \\sum_{r=0}^{k} a_{i-r}\n\\quad (i\\in\\mathbb Z/s\\mathbb Z,\\ k\\in\\mathbb Z,\\ 0\\le k<s).\n$$\n第一个不等式对应整圈。第二个不等式对每个 $i$ 及上述范围内的每个 $k$ 都必须成立，右侧是以 $i$ 为终点的连续 $k+1$ 个部件之和。冻结的 Lean 目标陈述这一等价关系，供 Lean4Human 形式核验。",
+          "title": "链环多面体何时非空？",
+          "value": "这一判据使用给定部件的有限个和来判断可行性。连续区段的不等式能检出整圈求和可能遗漏的局部障碍。"
+        }
+      }
+    }
+  }
 }
